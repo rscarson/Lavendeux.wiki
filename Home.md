@@ -3,6 +3,17 @@ Ctrl-Space to solves equation(s) in the clipboard
 
 One equation per line, start of line whitespace is preserved
 
+## How to use it
+Copy the following block of text:
+
+    x = 8 + 8
+    x = sqrt(16)
+    x**3 @hex   
+
+Press CTRL-Space to replace the equations in your clipboard 
+
+Then just paste into your favorite text editor to see the result
+
 ##Syntax and supported functions
 
 ### Variables
