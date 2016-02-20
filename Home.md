@@ -1,18 +1,16 @@
 #Lavendeux
-Ctrl-Space to solves equation(s) in the clipboard
+A small calculator for programmers. Allows you to perform calculations from within any text editor using one keyboard shortcut - CRTL-Space
 
-One equation per line, start of line whitespace is preserved
+One expression per line, leading whitespace is preserved
 
 ## How to use it
-Copy the following block of text:
+Copy the following block of text into your favourite text editor, highlight it and press CTRL-Space:
 
-    x = 8 + 8
+    x = 8 + 3e+2
     x = sqrt(16)
     x**3 @hex   
 
-Press CTRL-Space to replace the equations in your clipboard 
-
-Then just paste into your favorite text editor to see the result
+Or, alternatively, turn auto copy/paste off in the menu, and CTRL-Space will instead solve any expressions in your clipboard, and replace them with the answer
 
 ##Syntax and supported functions
 
