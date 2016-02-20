@@ -14,6 +14,17 @@ Or, alternatively, turn auto copy/paste off in the menu, and CTRL-Space will ins
 
 ##Syntax and supported functions
 
+### Options
+- Languages supported:
+    - English
+    - French
+- Silent errors
+    - If on, you will not be notified of expressions that cannot be evaluated
+- Auto copy/paste
+    - If on, shift space replaces highlighted text
+    - If off, shift space replaces clipboard contents with solutions
+- Angle units (degrees or radians. Degrees by default)
+
 ### Variables
 
     x = 5
