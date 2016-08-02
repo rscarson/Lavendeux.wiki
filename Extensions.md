@@ -2,6 +2,27 @@ Extensions will shortly be able to used in order to add functions and decorators
 
 Extensions will be written in python and be placed in the extensions directory
 
+Here are all the extensions that come built-in
+
+| Name | Arguments | Return Type | Returns / Result | Notes |
+| ---- | --------- | ------- | ---- | --- |
+| choose( ... ) | Any number, of any types | Mixed | Returns one of its arguments at random | Arguments do not have to all be of the same type
+| complement(color_code) | An html color code, 0xFFFFFF for example | Integer | The complementary color | Best used with the @hex decorator
+| echo(msg) | A string | None | Prints a message to the debug console |
+| hostname(ip_address) | An IP address string | String | The hostname associated to an IP address | 500ms timeout
+| ping(host) | A hostname or IP address | Integer | Number of milliseconds neeeded to ping specified host | Only works if Lavendeux is started as administrator |
+| pokedex(pokemon) | A pokedex number or pokemon name | If argument is an integer, return the pokemon with that number. If it's a pokemon name, return its number |
+| rand() or rand(min, max) | None, or a minimum and maximum integer defining a range | Integer or Float | Without arguments, returns a float between 0 and 1, or an integer in the specified range | Range is inclusive
+| regex(regex, value) | A python regular expression, and a string | String | The first match for regex in value | Uses [Python regex syntax](https://docs.python.org/2/library/re.html)
+| resolve(hostname) | A resolvable hostname | String | IP address associated to the hostname | 500ms timeout
+| strlen(string) | A string | Integer | length of string
+| tail(filename) or tail(filename, max_lines) | An absolute filename, and an optional number of lines to read | String | Up to max_lines from the end of the file, as many complete lines as possible up to 4095 characters
+| unixtime() | None | Integer | A unix timestamp
+| @unixtime | N/A | N/A | Formats a unix timestamp into human readable format
+| urldecode(string) | A urlencoded string | String | Decodes entities in a URL component
+| urlencode(string) | A string | String  | Escapes a string for use in a URL component
+| wget(url) | A url | A string | Up to 4095 characters from a plaintext resource at url | Assumes HTTP if not specified
+
 ### Functions
 Here is a simple example, that could be placed in a module named *add.py*:
 ```Python
