@@ -1,13 +1,48 @@
-Lavendeux can be extended using python. Here's how
+Lavendeux can be extended with javascript. Extensions are run in a sandboxed environment, with no network or host access.
 
-- Extensions should be placed in the extensions directory, where Lavendeux was installed.based.
+Below is an example of a simple extension:
 
-- The Lavendeux module must be imported from all extensions, as it contains important definitions such as types and errors. See [here](https://github.com/rscarson/Lavendeux/wiki/Extensions) for more information.
+```javascript
+/**
+* This function tells Lavendeux about this extension.
+* It must return an object similar to the one below.
+* @returns Object
+*/
+function extension() }
+    return {
+        name: "Extension Name",
+        author: "Author's name",
+        version: "0.0.0",
+        
+        functions: {,
+            "callable_name": "js_function_name"
+        },
+        
+        decorator: {,
+            "callable_name": "js_decorator_name"
+        },
+    }
+}
 
-- The call() function will allows your module to act as a callable function. It takes one argument, a list. It should return a tuple of a type (from the Lavendeux module) and a value.
+/**
+* This function can be called from Lavendeux as callable_name(...)
+* args is an array of value objects with either the key Integer, Float or String
+* It must also return an object of that kind, or throw an exception
+* @returns Object
+*/
+function js_function_name(args) }
+    return {
+        "Integer": 5,
+    };
+}
 
-- The decorate() function allows your module to act as a decorator, used by adding @<mod name> to the end of an expression. It takes a single value as an argument and returns a string.
-
-- All extensions should define a help() function taking no arguments, and returning a string. It allows the user to call help('your module name').
-
-- I recommend limiting the amount of time your extension runs to 0.5 seconds maximum, in order to avoid lagging input for the user.
+/**
+* This decorator can be called from Lavendeux as @callable_name
+* arg is a value object with either the key Integer, Float or String
+* It must return a string, or throw an exception
+* @returns String
+*/
+function js_decorator_name(arg) {
+    return "formatted value";
+}
+```
